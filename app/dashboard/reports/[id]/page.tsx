@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { useParams, useRouter } from "next/navigation"
-import { ArrowLeft, Eye, Calendar, BarChart3, Building2, FileText, Send, CheckCircle, ShieldCheck, Users, Timer, Target, Award, BookOpen, Quote } from "lucide-react"
+import { ArrowLeft, Eye, BarChart3, Building2, FileText, Send, CheckCircle, ShieldCheck, Users, Timer, Target, Award, BookOpen, Quote } from "lucide-react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -161,6 +161,28 @@ export default function ReportDetailPage() {
         .report-content table tr:nth-child(even) {
           background: var(--secondary);
         }
+        .report-content .tblcolBG {
+          background: var(--secondary);
+          font-weight: 600;
+          color: var(--foreground);
+        }
+        .report-content .marketReptable {
+          margin: 20px 0;
+        }
+        .report-content .market_tabhead h4 {
+          font-size: 15px;
+          font-weight: 700;
+          color: var(--foreground);
+          margin: 12px 0;
+        }
+        .report-content .market_tblimg { display: none; }
+        .report-content img {
+          max-width: 100%;
+          height: auto;
+          border-radius: 8px;
+          margin: 8px auto;
+          display: block;
+        }
         .report-content a {
           color: var(--accent);
           text-decoration: underline;
@@ -207,10 +229,6 @@ export default function ReportDetailPage() {
           <p className="mt-2 text-sm text-muted-foreground">{report.newssubject}</p>
         )}
         <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5">
-            <Calendar className="size-4 text-accent" />
-            {new Date(report.createddate).toLocaleDateString()}
-          </span>
           <span className="inline-flex items-center gap-1.5">
             <BarChart3 className="size-4 text-accent" />
             {report.forcastyear}
@@ -310,7 +328,7 @@ export default function ReportDetailPage() {
         </div>
 
         {/* ===== SIDEBAR ===== */}
-        <aside className="hidden self-start xl:block">
+        <aside className="hidden xl:block">
           <div className="sticky top-4 space-y-6">
             {/* Why Coherent Market Insights */}
             <Card className="overflow-hidden border-accent/20 bg-gradient-to-b from-secondary to-background">

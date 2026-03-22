@@ -107,7 +107,6 @@ export default function RecentReportsPage() {
                 <TableHead className="w-12">Sr.</TableHead>
                 <TableHead>Report Name</TableHead>
                 <TableHead className="hidden sm:table-cell">Category</TableHead>
-                <TableHead className="hidden md:table-cell">Date</TableHead>
                 <TableHead className="hidden lg:table-cell">Status</TableHead>
                 <TableHead className="w-24 text-right">Action</TableHead>
               </TableRow>
@@ -123,9 +122,6 @@ export default function RecentReportsPage() {
                     <Badge variant="secondary" className="text-[10px]">
                       {getCategoryName(report.catid)}
                     </Badge>
-                  </TableCell>
-                  <TableCell className="hidden text-muted-foreground md:table-cell">
-                    {new Date(report.createddate).toLocaleDateString()}
                   </TableCell>
                   <TableCell className="hidden lg:table-cell">
                     {report.reportstatus === 1 ? (

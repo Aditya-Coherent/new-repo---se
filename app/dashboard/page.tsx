@@ -165,8 +165,8 @@ export default function DashboardPage() {
                 <div className="grid grid-cols-2 gap-3">
                   <div className="group rounded-2xl border border-white/[0.08] bg-white/[0.04] p-5 backdrop-blur-md transition-all hover:border-teal-500/30 hover:bg-white/[0.08]">
                     <BarChart3 className="mb-3 size-7 text-teal-400 transition-transform group-hover:scale-110" />
-                    <p className="text-2xl font-bold text-white">2,500+</p>
-                    <p className="mt-0.5 text-xs text-slate-500">Insights & Newsletters Per Year</p>
+                    <p className="text-2xl font-bold text-white">25,000+</p>
+                    <p className="mt-0.5 text-xs text-slate-500">Reports Published</p>
                   </div>
                   <div className="group rounded-2xl border border-white/[0.08] bg-white/[0.04] p-5 backdrop-blur-md transition-all hover:border-cyan-500/30 hover:bg-white/[0.08]">
                     <Globe className="mb-3 size-7 text-cyan-400 transition-transform group-hover:scale-110" />
@@ -193,13 +193,37 @@ export default function DashboardPage() {
                   </div>
                   <div className="grid grid-cols-4 gap-2">
                     {[
+                      { src: "https://www.coherentmarketinsights.com/mediaimg/finance.yahoologo.jpg", alt: "Yahoo Finance" },
+                      { src: "https://www.coherentmarketinsights.com/mediaimg/LT-15.jpg", alt: "Luxembourg Times" },
                       { src: "https://www.coherentmarketinsights.com/mediaimg/seekingalpha.jpg", alt: "Seeking Alpha" },
+                      { src: "https://www.coherentmarketinsights.com/mediaimg/huffpost.jpeg", alt: "HuffPost" },
                       { src: "https://www.coherentmarketinsights.com/mediaimg/forbes.jpg", alt: "Forbes" },
-                      { src: "https://www.coherentmarketinsights.com/mediaimg/yahoo-news.png", alt: "Yahoo News" },
+                      { src: "https://www.coherentmarketinsights.com/mediaimg/fool.com.png", alt: "The Motley Fool" },
                       { src: "https://www.coherentmarketinsights.com/mediaimg/bbc1.jpg", alt: "BBC" },
+                      { src: "https://images.yourstory.com/cs/images/homepage/footerV3_YS_black.svg", alt: "Your Story" },
+                      { src: "https://upload.wikimedia.org/wikipedia/commons/3/3f/ET_NOW_220px.png", alt: "ETnow" },
+                      { src: "https://upload.wikimedia.org/wikipedia/commons/9/98/The_Economic_Times_logo.svg", alt: "The Economic Times" },
+                      { src: "https://upload.wikimedia.org/wikipedia/commons/9/98/The_Hindu_logo.svg", alt: "The Hindu" },
+                      { src: "https://upload.wikimedia.org/wikipedia/en/0/07/The_Financial_Express_%28India%29_Logo.svg", alt: "Financial Express" },
+                      { src: "https://indianexpress.com/wp-content/themes/indianexpress/images/indian-express-logo-n.svg", alt: "The Indian Express" },
+                      { src: "https://www.dailypress.com/wp-content/uploads/2023/04/Daily_Press_logo-vdp-full-black.png", alt: "Daily Press" },
+                      { src: "https://upload.wikimedia.org/wikipedia/commons/a/a4/Asia_Times_logo.svg", alt: "Asia Times" },
+                      { src: "https://upload.wikimedia.org/wikipedia/commons/6/63/Entrepreneur_Logo.png", alt: "Entrepreneur" },
                     ].map((m, i) => (
-                      <div key={i} className="flex items-center justify-center rounded-lg bg-white/[0.06] p-2 transition-colors hover:bg-white/[0.12]">
-                        <img src={m.src} alt={m.alt} className="h-8 w-full object-contain" loading="lazy" />
+                      <div key={i} className="flex h-10 items-center justify-center rounded-lg bg-white p-2 transition-colors hover:bg-white/90">
+                        <img
+                          src={m.src}
+                          alt={m.alt}
+                          className="h-full w-full object-contain"
+                          loading="lazy"
+                          onError={(e) => {
+                            const target = e.currentTarget
+                            target.style.display = "none"
+                            const fallback = target.nextElementSibling as HTMLElement
+                            if (fallback) fallback.style.display = "block"
+                          }}
+                        />
+                        <span className="hidden text-[10px] font-bold text-slate-700">{m.alt}</span>
                       </div>
                     ))}
                   </div>

@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { Search, X, BrainCircuit } from "lucide-react"
+import { Search, X } from "lucide-react"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import {
@@ -69,7 +69,8 @@ export function SearchBar() {
   async function handleAIInsights() {
     if (!searchQuery) return
     setAiLoading(true)
-    router.push(`/dashboard/ai-insights?q=${encodeURIComponent(searchQuery)}`)
+    const catParam = selectedCategory !== "all" ? `&catId=${selectedCategory}` : ""
+    router.push(`/dashboard/search?q=${encodeURIComponent(searchQuery)}${catParam}`)
   }
 
   function handleSuggestionClick(newsid: number) {
@@ -147,8 +148,8 @@ export function SearchBar() {
               variant="outline"
               className="shrink-0 gap-2"
             >
-              <BrainCircuit className="size-4 text-accent" />
-              <span className="hidden sm:inline">AI Insights</span>
+              <Search className="size-4 text-accent" />
+              <span className="hidden sm:inline">Search</span>
             </Button>
           )}
         </div>

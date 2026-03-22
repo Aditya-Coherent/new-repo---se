@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Calendar, BarChart3, ArrowRight } from "lucide-react"
+import { BarChart3, ArrowRight } from "lucide-react"
 import { Card, CardContent, CardFooter } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -45,18 +45,12 @@ export function ReportCard({ report, variant = "default" }: ReportCardProps) {
           {report.keyword}
         </h3>
 
-        {variant === "default" && (
+        {variant === "default" && report.forcastyear && (
           <div className="mt-auto flex items-center gap-4 text-xs text-muted-foreground">
             <span className="flex items-center gap-1">
-              <Calendar className="size-3" />
-              {new Date(report.createddate).toLocaleDateString()}
+              <BarChart3 className="size-3" />
+              {report.forcastyear}
             </span>
-            {report.forcastyear && (
-              <span className="flex items-center gap-1">
-                <BarChart3 className="size-3" />
-                {report.forcastyear}
-              </span>
-            )}
           </div>
         )}
       </CardContent>
